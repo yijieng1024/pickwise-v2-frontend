@@ -13,6 +13,8 @@ export interface Laptop {
   brand: string;
   price: string;
   priceValue: number;
+  /** `price` is an estimate: show the Estimated label beside it. */
+  priceEstimated?: boolean;
   /** No longer sold: show the Discontinued label; `price` is the last official one. */
   discontinued?: boolean;
   score: number;

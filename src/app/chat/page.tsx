@@ -26,6 +26,7 @@ import {
   UserRound,
 } from "lucide-react";
 
+import { EstimatedLabel } from "@/components/estimated-label";
 import { GlassSurface } from "@/components/glass-surface";
 import { PickScorePopover } from "@/components/pick-score-popover";
 import { Button } from "@/components/ui/button";
@@ -469,6 +470,7 @@ function ResultCard({
           >
             {formatPrice(laptop.price_rm)}
           </span>
+          {priced && laptop.price_is_estimated && <EstimatedLabel />}
         </div>
       </div>
     </div>

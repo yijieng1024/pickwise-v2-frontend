@@ -18,6 +18,7 @@ import {
   ConfiguredTitle,
 } from "@/components/configurator/configured-specs";
 import { LaptopGallery } from "@/components/laptop-gallery";
+import { ESTIMATED_NOTE, EstimatedLabel } from "@/components/estimated-label";
 import { ConfiguratorProvider } from "@/components/configurator/configurator-context";
 import { ConfiguratorDialog } from "@/components/configurator/configurator-dialog";
 import {
@@ -32,7 +33,7 @@ import { ReviewSentiment } from "@/components/review-sentiment";
 import { SaveButton } from "@/components/save-button";
 import { compareHref } from "@/lib/compare";
 import { apiFetch } from "@/lib/api/client";
-import { mapBackendLaptop, priceLabel } from "@/lib/api/adapters";
+import { isEstimatedPrice, mapBackendLaptop, priceLabel } from "@/lib/api/adapters";
 import { DiscontinuedLabel } from "@/components/discontinued-label";
 import { bestFit, getLaptopPickScores, labelForUseCase } from "@/lib/api/pickscore";
 import { configuredLaptop } from "@/lib/api/options";
@@ -80,6 +81,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
       // A laptop no longer sold has no current price to state.
       priceRm: applied ? applied.result.total_rm : raw.status === "discontinued" ? null : raw.price_rm,
       configured: Boolean(applied),
+      estimated: !applied && isEstimatedPrice(raw),
     });
     const canonical = `/laptops/${id}`;
     const image = raw.image_urls[0];
@@ -129,7 +131,7 @@ export default async function LaptopDetailsPage({ params, searchParams }: PagePr
   const priceHistoryDates = priceHistorySorted.map((h) => h.recorded_at);
   // priceValue of 0 means "price not available", not a genuine drop to zero.
   const priceDrop =
-    priceHistorySorted.length > 0 && laptop.priceValue > 0
+    priceHistorySorted.length > 0 && laptop.priceValue > 0 && !laptop.priceEstimated
       ? priceHistorySorted[0].price_rm - laptop.priceValue
       : 0;
 
@@ -242,6 +244,7 @@ export default async function LaptopDetailsPage({ params, searchParams }: PagePr
               >
                 {laptop.price}
               </span>
+              {laptop.priceEstimated && <EstimatedLabel />}
               {priceDrop > 0 && (
                 <span className="text-positive bg-positive/10 flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-bold tracking-wider uppercase">
                   <TrendingDown className="size-3" /> RM{" "}
@@ -259,7 +262,8 @@ export default async function LaptopDetailsPage({ params, searchParams }: PagePr
                     {priceCheckedLabel && (
                       <span className="block">Last checked: {priceCheckedLabel}</span>
                     )}
-                    Official price. Marketplaces may be cheaper.
+                    {laptop.priceEstimated ? ESTIMATED_NOTE : "Official price."} Marketplaces may be
+                    cheaper.
                   </p>
                   </OriginalOnly>
                 )}
@@ -345,6 +349,7 @@ export default async function LaptopDetailsPage({ params, searchParams }: PagePr
             >
               {laptop.price}
             </span>
+            {laptop.priceEstimated && <EstimatedLabel className="mb-1.5" />}
             {priceDrop > 0 && (
               <span className="text-positive mb-1 flex items-center gap-1 rounded-md bg-positive/10 px-2.5 py-1 text-[11px] font-bold tracking-wider uppercase">
                 <TrendingDown className="size-3" /> Great deal
