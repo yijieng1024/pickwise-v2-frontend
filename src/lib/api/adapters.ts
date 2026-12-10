@@ -20,6 +20,12 @@ export function priceLabel(raw: BackendLaptop): string {
   return raw.price_rm > 0 ? `RM ${raw.price_rm.toLocaleString()}` : "Price not available";
 }
 
+/** Whether the price `priceLabel` shows is an estimate. A discontinued laptop shows
+ * its last official price, which is never one. */
+export function isEstimatedPrice(raw: BackendLaptop): boolean {
+  return Boolean(raw.price_is_estimated) && raw.status !== "discontinued" && raw.price_rm > 0;
+}
+
 /** Used only when a laptop has no image_urls — doesn't happen in current live data, but the field isn't guaranteed. */
 const FALLBACK_IMAGE =
   "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&q=80&w=600";
@@ -45,6 +51,7 @@ export function mapBackendLaptop(
     // 0 = no price for sale, so a discontinued card is styled as unpriced.
     priceValue: raw.status === "discontinued" ? 0 : raw.price_rm,
     discontinued: raw.status === "discontinued",
+    priceEstimated: isEstimatedPrice(raw),
     score: 0,
     image: raw.image_urls[0] ? hiResImageUrl(raw.image_urls[0]) : FALLBACK_IMAGE,
     images: raw.image_urls.length > 0 ? hiResImageUrls(raw.image_urls) : [FALLBACK_IMAGE],
@@ -76,6 +83,7 @@ export function mapRankedLaptop(row: RankedLaptopPickScore): Laptop {
     brand: row.brand_name,
     price: row.price_rm > 0 ? `RM ${row.price_rm.toLocaleString()}` : "Price not available",
     priceValue: row.price_rm,
+    priceEstimated: Boolean(row.price_is_estimated) && row.price_rm > 0,
     score: row.score,
     image: row.image_urls[0] ? hiResImageUrl(row.image_urls[0]) : FALLBACK_IMAGE,
     images: row.image_urls.length > 0 ? hiResImageUrls(row.image_urls) : [FALLBACK_IMAGE],

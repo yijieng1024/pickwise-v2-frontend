@@ -14,7 +14,7 @@ import { apiFetch } from "@/lib/api/client";
 import { hiResImageUrl } from "@/lib/api/image-urls";
 import { getLaptopPickScores } from "@/lib/api/pickscore";
 import type { BackendBrand, BackendLaptop } from "@/lib/api/types";
-import { priceLabel } from "@/lib/api/adapters";
+import { isEstimatedPrice, priceLabel } from "@/lib/api/adapters";
 import {
   type CompareLaptop,
   bestFitSnapshot,
@@ -112,6 +112,7 @@ export default async function ComparePage({
         name: laptop.name,
         brand: laptop.brand,
         price: laptop.price,
+        priceEstimated: isEstimatedPrice(laptop.raw),
         discontinued: laptop.raw.status === "discontinued",
         image: laptop.image,
         // Link that drops this column, so a comparison can be narrowed in place.

@@ -39,6 +39,7 @@ describe("laptopMeta", () => {
   });
 
   it("writes no price when there is none, and never RM 0", () => {
+    expect(laptopMeta({ ...AIR, estimated: true }).description).toContain("Estimated price RM");
     for (const priceRm of [0, null, undefined]) {
       const { description } = laptopMeta({ ...AIR, priceRm });
       expect(description).toBe(

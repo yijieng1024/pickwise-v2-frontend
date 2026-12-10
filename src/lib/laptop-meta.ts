@@ -18,6 +18,8 @@ export interface LaptopMetaInput {
   priceRm?: number | null;
   /** The price is a configuration's build-to-order total, not a catalog laptop's. */
   configured?: boolean;
+  /** The price is an estimate, so it is never called official. */
+  estimated?: boolean;
 }
 
 export const SITE_NAME = "PickWise";
@@ -50,7 +52,7 @@ function specParts(input: LaptopMetaInput): string[] {
 export function laptopMeta(input: LaptopMetaInput): { title: string; description: string } {
   const title = `${input.name} | ${SITE_NAME}`;
   const price = input.priceRm
-    ? `${input.configured ? "Build-to-order price" : "Official price"} RM ${Math.round(input.priceRm).toLocaleString("en-MY")}.`
+    ? `${input.configured ? "Build-to-order price" : input.estimated ? "Estimated price" : "Official price"} RM ${Math.round(input.priceRm).toLocaleString("en-MY")}.`
     : null;
 
   const parts = specParts(input);

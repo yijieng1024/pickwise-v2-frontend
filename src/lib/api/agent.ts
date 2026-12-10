@@ -5,6 +5,8 @@ export interface AgentLaptopCard {
   laptop_id: string;
   product_name: string;
   price_rm: number | null;
+  /** Not sent by the backend yet. */
+  price_is_estimated?: boolean;
   pick_score: number | null;
   similarity_score: number | null;
   /** First catalog photo; optional so a not-yet-redeployed backend still parses. */

@@ -68,6 +68,8 @@ export interface BackendLaptop {
   created_at: string;
   /** Last time the official price was confirmed; null = no trustworthy date. */
   price_checked_at: string | null;
+  /** The current price is a reference estimate, not the maker's official one. */
+  price_is_estimated?: boolean;
   /** GET /laptops/{id} and GET /saved/ only. Discontinued only; null otherwise,
    * and null when there is no recorded price. */
   last_official_price_rm?: number | null;

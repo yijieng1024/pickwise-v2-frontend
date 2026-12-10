@@ -11,6 +11,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import type { UseCaseSlug } from "@/lib/api/pickscore";
 import type { Laptop } from "@/lib/laptops";
 import { cn } from "@/lib/utils";
+import { EstimatedLabel } from "@/components/estimated-label";
 import { DiscontinuedLabel } from "@/components/discontinued-label";
 import { Carousel, CarouselContent, CarouselDots, CarouselItem } from "./ui/carousel";
 
@@ -160,6 +161,7 @@ export function LaptopCard({
 
         {laptop.discontinued && <DiscontinuedLabel className="mt-1" />}
         <div className="mt-1 flex items-center justify-between gap-3">
+          <span className="flex flex-wrap items-center gap-1.5">
           <span
             className={cn(
               "tracking-tight tabular-nums",
@@ -169,6 +171,8 @@ export function LaptopCard({
             )}
           >
             {laptop.price}
+          </span>
+          {laptop.priceEstimated && <EstimatedLabel />}
           </span>
           {onCompareChange ? (
             <label

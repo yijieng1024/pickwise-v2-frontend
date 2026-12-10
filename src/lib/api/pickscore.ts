@@ -79,6 +79,8 @@ export interface RankedLaptopPickScore {
   product_name: string;
   brand_name: string;
   price_rm: number;
+  /** Not sent by the backend yet. */
+  price_is_estimated?: boolean;
   image_urls: string[];
   score: number;
   flags: Record<string, unknown>;

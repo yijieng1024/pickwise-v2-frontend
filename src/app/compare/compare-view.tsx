@@ -45,6 +45,7 @@ import {
   factorSeries,
 } from "@/lib/compare";
 import { cn } from "@/lib/utils";
+import { EstimatedLabel } from "@/components/estimated-label";
 import { DiscontinuedLabel } from "@/components/discontinued-label";
 
 const SECTION_ICONS = {
@@ -59,6 +60,7 @@ export interface CompareColumn {
   name: string;
   brand: string;
   price: string;
+  priceEstimated: boolean;
   /** No longer sold: `price` is the last official one. */
   discontinued: boolean;
   image: string | null;
@@ -248,6 +250,7 @@ export function CompareView({
                     {column.discontinued && <DiscontinuedLabel className="mt-0.5" />}
                     <div className="text-[12px] font-semibold text-muted-foreground tabular-nums">
                       {column.price}
+                      {column.priceEstimated && <EstimatedLabel className="ml-1.5" />}
                     </div>
                   </div>
                   {columns.length > 1 && (
